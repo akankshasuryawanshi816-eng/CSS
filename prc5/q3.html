@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>Form Validation</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+<h2>Registration Form</h2>
+
+Name:
+<input type="text" ng-model="name">
+<br><br>
+
+Email:
+<input type="email" ng-model="email">
+<br><br>
+
+Password:
+<input type="password" ng-model="password">
+<br><br>
+
+<button ng-click="submitForm()">Submit</button>
+
+<p style="color:red">{{error}}</p>
+<p style="color:green">{{message}}</p>
+
+<script>
+var app = angular.module("myApp", []);
+
+app.controller("myCtrl", function($scope) {
+
+    $scope.submitForm = function() {
+
+        $scope.error = "";
+        $scope.message = "";
+
+        if (!$scope.name) {
+            $scope.error = "Please enter Name";
+        }
+        else if (!$scope.email) {
+            $scope.error = "Please enter Email";
+        }
+        else if (!$scope.password) {
+            $scope.error = "Please enter Password";
+        }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($scope.email)) {
+            $scope.error = "Please enter valid Email";
+        }
+        else {
+            $scope.message = "Form submitted successfully!";
+        }
+
+    };
+
+});
+</script>
+
+</body>
+</html>
+
